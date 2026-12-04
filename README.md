@@ -58,7 +58,7 @@ I used a confidence threshold of **`0.10`** for the tested setup. The light and 
 Place `detection.py` and `nuts_heads_clean.hef` in the same folder on the Pi. Use a Python environment with Picamera2, OpenCV, NumPy, and the `hailo_platform` module available. Run this from a terminal on the Pi desktop to see the OpenCV window.
 
 ```bash
-cd ~/projects/jarvis-ai
+cd ~/project_path
 python3 detection.py
 ```
 
