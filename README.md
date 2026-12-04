@@ -80,3 +80,9 @@ The compiled model reached **115.46 FPS** in the HailoRT benchmark. This figure 
 | `ei-clasificare_obiecte-image-X_training.8.npy` | Training images used for INT8 calibration |
 | `clasificare_obiecte-export.zip` | Dataset archive with original images and bounding boxes |
 | TensorFlow SavedModel archive | Original trained model used for ONNX conversion |
+
+## Demo
+
+| PASS: exactly 4 nuts | FAIL: incorrect nut count |
+| --- | --- |
+| ![PASS example](ex_pass.png) | ![FAIL example](ex_fail.png) |
