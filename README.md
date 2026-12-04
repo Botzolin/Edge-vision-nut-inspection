@@ -68,18 +68,13 @@ Press `q` to close the window. To test the compiled model separately, run `hailo
 
 In manual tests with the light and background fixed, the system counted **one to five nuts**, including nuts that touched, were spaced apart, or were grouped in pairs. In early tests, the model occasionally missed a fifth nut and briefly showed `PASS`. Adjusting the light and background made the count more consistent.
 
-The compiled model reached **115.46 FPS** in the HailoRT benchmark. This figure covers the model benchmark. The frame rate of the full application, including camera capture and display, was not measured.
-
 ## Project files
 
 | File | Purpose |
 | --- | --- |
 | `detection.py` | Live camera inference, counting, and display |
 | `nuts_heads_clean.hef` | Compiled model for Hailo-8 |
-| `nuts_heads_clean.onnx` | Model used as input to the Hailo compiler |
-| `ei-clasificare_obiecte-image-X_training.8.npy` | Training images used for INT8 calibration |
-| `clasificare_obiecte-export.zip` | Dataset archive with original images and bounding boxes |
-| TensorFlow SavedModel archive | Original trained model used for ONNX conversion |
+| `capture.py` | Script for camera pictures. |
 
 ## Demo
 
