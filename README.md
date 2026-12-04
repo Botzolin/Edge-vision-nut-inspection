@@ -7,6 +7,12 @@ This project checks whether a bolt has exactly four nuts. A camera captures the 
 | Exactly 4 | `PASS` |
 | Any other count | `FAIL` |
 
+## Demo
+
+| PASS: exactly 4 nuts | FAIL: incorrect nut count |
+| --- | --- |
+| ![PASS example](ex_pass.png) | ![FAIL example](ex_fail.png) |
+
 ## Hardware and software
 
 - Raspberry Pi 5 (4 GB) with a Raspberry Pi AI HAT+ (Hailo-8).
@@ -30,7 +36,9 @@ I trained a YOLO-Pro Nano detector in Edge Impulse with a **640 x 640 RGB** inpu
 
 I exported the trained model from Edge Impulse as a TensorFlow SavedModel and converted it to ONNX. The ONNX model exposes six outputs for box and score data. The Python application decodes them after inference.
 
-Hailo Dataflow Compiler parses the ONNX model, quantizes it to INT8 using 64 preprocessed training images, and compiles it into `nuts_heads_clean.hef`. To repeat this step in WSL, run the commands below from the folder containing the ONNX model and the training NPY file.
+Hailo Dataflow Compiler parses the ONNX model, quantizes it to INT8 using 64 preprocessed training images, and compiles it into `nuts_heads_clean.hef`.
+
+The compiled HEF is included in this repository. Recompiling the model requires the ONNX file and calibration data, which are stored separately. To repeat this step in WSL, run the commands below from the folder containing the ONNX model and the training NPY file.
 
 ```bash
 python - <<'PY'
@@ -74,10 +82,4 @@ In manual tests with the light and background fixed, the system counted **one to
 | --- | --- |
 | `detection.py` | Live camera inference, counting, and display |
 | `nuts_heads_clean.hef` | Compiled model for Hailo-8 |
-| `capture.py` | Script for camera pictures. |
-
-## Demo
-
-| PASS: exactly 4 nuts | FAIL: incorrect nut count |
-| --- | --- |
-| ![PASS example](ex_pass.png) | ![FAIL example](ex_fail.png) |
+| `capture.py` | Captures and saves images for the dataset. |
